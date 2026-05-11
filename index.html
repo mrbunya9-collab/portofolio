@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Zuhri Abdussalam Ashari — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #06060e;
+    --bg2: #0d0d1a;
+    --bg3: #11111f;
+    --purple: #7c3aed;
+    --purple-light: #a855f7;
+    --purple-dim: #4c1d95;
+    --accent: #c084fc;
+    --cyan: #22d3ee;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --border: rgba(124,58,237,0.25);
+    --card: rgba(13,13,26,0.8);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Syne',sans-serif;
+    overflow-x:hidden;
+  }
+
+  /* ─── CANVAS PARTICLES ─── */
+  #bg-canvas{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    z-index:0;pointer-events:none;opacity:0.55;
+  }
+
+  /* ─── NAV ─── */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:1.2rem 4rem;
+    background:rgba(6,6,14,0.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    transition:all .3s;
+  }
+  .nav-logo{
+    font-size:1.1rem;font-weight:800;letter-spacing:.12em;
+    color:#fff;text-decoration:none;
+    display:flex;align-items:center;gap:.5rem;
+  }
+  .nav-logo span{color:var(--accent);}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{
+    color:var(--text-dim);text-decoration:none;font-size:.85rem;
+    letter-spacing:.08em;text-transform:uppercase;font-weight:600;
+    transition:color .2s;position:relative;padding-bottom:4px;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;bottom:0;left:0;width:0;height:2px;
+    background:var(--accent);transition:width .3s;
+  }
+  .nav-links a:hover{color:var(--accent);}
+  .nav-links a:hover::after{width:100%;}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+  .hamburger span{display:block;width:24px;height:2px;background:var(--text);}
+
+  /* ─── SECTIONS COMMON ─── */
+  section{position:relative;z-index:1;}
+  .section-label{
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;letter-spacing:.2em;color:var(--cyan);
+    text-transform:uppercase;margin-bottom:.75rem;
+    display:flex;align-items:center;gap:.75rem;
+  }
+  .section-label::before{
+    content:'';display:inline-block;width:28px;height:1px;background:var(--cyan);
+  }
+  .section-title{
+    font-size:clamp(2rem,5vw,3.5rem);font-weight:800;line-height:1.1;
+    background:linear-gradient(135deg,#fff 30%,var(--accent));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+
+  /* ─── HERO ─── */
+  #home{
+    min-height:100vh;display:flex;align-items:center;
+    padding:0 4rem;padding-top:5rem;
+    position:relative;overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute;top:-100px;right:-100px;
+    width:600px;height:600px;
+    background:radial-gradient(circle,rgba(124,58,237,.35) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .hero-glow2{
+    position:absolute;bottom:-200px;left:-100px;
+    width:500px;height:500px;
+    background:radial-gradient(circle,rgba(34,211,238,.15) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:4rem;align-items:center;width:100%;max-width:1200px;margin:0 auto;
+  }
+  .hero-text .greeting{
+    font-family:'Space Mono',monospace;
+    color:var(--cyan);font-size:.85rem;letter-spacing:.2em;
+    margin-bottom:1.2rem;opacity:0;
+    animation:fadeUp .6s .2s forwards;
+  }
+  .hero-text h1{
+    font-size:clamp(2.5rem,6vw,5rem);font-weight:800;line-height:1.05;
+    opacity:0;animation:fadeUp .6s .4s forwards;
+  }
+  .hero-text h1 .name{
+    display:block;
+    background:linear-gradient(135deg,var(--purple-light),var(--accent),var(--cyan));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .hero-text .role{
+    margin-top:1rem;font-size:1.1rem;color:var(--text-dim);
+    font-family:'Space Mono',monospace;
+    opacity:0;animation:fadeUp .6s .6s forwards;
+  }
+  .hero-text .role .typed-cursor{
+    color:var(--accent);animation:blink 1s infinite;
+  }
+  .hero-text .desc{
+    margin-top:1.5rem;font-size:1rem;color:var(--text-dim);
+    line-height:1.8;max-width:480px;
+    opacity:0;animation:fadeUp .6s .8s forwards;
+  }
+  .hero-cta{
+    margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;
+    opacity:0;animation:fadeUp .6s 1s forwards;
+  }
+  .btn-primary{
+    padding:.8rem 2rem;background:var(--purple);color:#fff;
+    border:none;border-radius:6px;font-family:'Syne',sans-serif;
+    font-weight:700;font-size:.9rem;letter-spacing:.05em;
+    cursor:pointer;text-decoration:none;
+    transition:all .3s;
+    box-shadow:0 0 20px rgba(124,58,237,.4);
+  }
+  .btn-primary:hover{background:var(--purple-light);transform:translateY(-2px);
+    box-shadow:0 0 30px rgba(124,58,237,.6);}
+  .btn-outline{
+    padding:.8rem 2rem;background:transparent;color:var(--accent);
+    border:1px solid var(--accent);border-radius:6px;
+    font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;
+    cursor:pointer;text-decoration:none;
+    transition:all .3s;letter-spacing:.05em;
+  }
+  .btn-outline:hover{background:rgba(168,85,247,.1);transform:translateY(-2px);}
+  .hero-img-wrap{
+    display:flex;justify-content:center;align-items:center;
+    position:relative;opacity:0;animation:fadeIn .8s .5s forwards;
+  }
+  .hero-img-wrap::before{
+    content:'';position:absolute;
+    width:340px;height:340px;border-radius:50%;
+    background:conic-gradient(var(--purple),var(--cyan),var(--accent),var(--purple));
+    animation:spin 8s linear infinite;
+  }
+  .hero-img{
+    width:300px;height:300px;border-radius:50%;
+    object-fit:cover;position:relative;z-index:1;
+    border:4px solid var(--bg);
+    background:linear-gradient(135deg,var(--bg2),var(--bg3));
+    display:flex;align-items:center;justify-content:center;
+    font-size:5rem;color:var(--purple);
+  }
+  .hero-img-placeholder{
+    width:300px;height:300px;border-radius:50%;
+    background:linear-gradient(135deg,var(--bg2),var(--purple-dim));
+    position:relative;z-index:1;border:4px solid var(--bg);
+    display:flex;align-items:center;justify-content:center;
+    font-size:6rem;color:var(--accent);
+  }
+  .hero-stats{
+    display:flex;gap:2rem;margin-top:2.5rem;
+    opacity:0;animation:fadeUp .6s 1.2s forwards;
+  }
+  .stat{text-align:center;}
+  .stat-num{font-size:1.8rem;font-weight:800;color:var(--accent);}
+  .stat-label{font-size:.75rem;color:var(--text-dim);font-family:'Space Mono',monospace;letter-spacing:.1em;}
+
+  /* ─── ABOUT ─── */
+  #about{
+    padding:7rem 4rem;
+    background:linear-gradient(to bottom,var(--bg),var(--bg2));
+  }
+  .about-inner{
+    max-width:1200px;margin:0 auto;
+    display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+  }
+  .about-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;padding:2.5rem;
+    backdrop-filter:blur(12px);
+    position:relative;overflow:hidden;
+  }
+  .about-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(to right,var(--purple),var(--cyan));
+  }
+  .about-info{display:flex;flex-direction:column;gap:1.5rem;}
+  .info-row{display:flex;gap:1rem;align-items:flex-start;}
+  .info-icon{
+    width:36px;height:36px;border-radius:8px;
+    background:rgba(124,58,237,.2);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1rem;flex-shrink:0;
+  }
+  .info-label{font-size:.7rem;font-family:'Space Mono',monospace;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;}
+  .info-value{font-size:.95rem;font-weight:600;color:var(--text);}
+  .about-text p{
+    color:var(--text-dim);line-height:1.9;font-size:.95rem;margin-bottom:1rem;
+  }
+
+  /* ─── SKILLS ─── */
+  #skills{
+    padding:7rem 4rem;
+    background:var(--bg2);
+  }
+  .skills-inner{max-width:1200px;margin:0 auto;}
+  .skills-header{margin-bottom:3.5rem;}
+  .skills-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:1.5rem;
+  }
+  .skill-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:12px;padding:1.5rem;
+    transition:all .3s;cursor:default;
+    position:relative;overflow:hidden;
+  }
+  .skill-card::after{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(124,58,237,.08),transparent 60%);
+    pointer-events:none;
+  }
+  .skill-card:hover{border-color:var(--purple-light);transform:translateY(-4px);
+    box-shadow:0 8px 32px rgba(124,58,237,.2);}
+  .skill-cat{
+    font-family:'Space Mono',monospace;font-size:.7rem;
+    letter-spacing:.15em;color:var(--cyan);text-transform:uppercase;
+    margin-bottom:1rem;
+  }
+  .skill-name-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;}
+  .skill-name{font-size:.9rem;font-weight:700;}
+  .skill-pct{font-family:'Space Mono',monospace;font-size:.8rem;color:var(--accent);}
+  .skill-bar{height:4px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;}
+  .skill-fill{height:100%;border-radius:4px;width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1);
+    background:linear-gradient(to right,var(--purple),var(--accent));}
+
+  /* ─── PROJECTS ─── */
+  #projects{
+    padding:7rem 4rem;
+    background:linear-gradient(to bottom,var(--bg2),var(--bg));
+  }
+  .projects-inner{max-width:1200px;margin:0 auto;}
+  .projects-header{margin-bottom:3.5rem;}
+  .projects-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+    gap:2rem;
+  }
+  .project-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;overflow:hidden;
+    transition:all .3s;
+  }
+  .project-card:hover{transform:translateY(-6px);border-color:var(--purple-light);
+    box-shadow:0 12px 40px rgba(124,58,237,.25);}
+  .project-img{
+    height:180px;
+    background:linear-gradient(135deg,var(--purple-dim),var(--bg3));
+    display:flex;align-items:center;justify-content:center;
+    font-size:3rem;position:relative;overflow:hidden;
+  }
+  .project-img::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,transparent 40%,rgba(124,58,237,.3));
+  }
+  .project-body{padding:1.5rem;}
+  .project-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;}
+  .tag{
+    padding:.25rem .7rem;border-radius:20px;font-size:.7rem;
+    font-family:'Space Mono',monospace;letter-spacing:.05em;
+    background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3);
+    color:var(--accent);
+  }
+  .project-name{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;}
+  .project-desc{font-size:.85rem;color:var(--text-dim);line-height:1.7;}
+  .project-links{display:flex;gap:1rem;margin-top:1.2rem;}
+  .proj-link{
+    color:var(--accent);text-decoration:none;font-size:.8rem;
+    font-family:'Space Mono',monospace;
+    display:flex;align-items:center;gap:.4rem;
+    transition:color .2s;
+  }
+  .proj-link:hover{color:#fff;}
+
+  /* ─── JADWAL ─── */
+  #jadwal{
+    padding:7rem 4rem;
+    background:var(--bg2);
+  }
+  .jadwal-inner{max-width:1100px;margin:0 auto;}
+  .jadwal-header{margin-bottom:3rem;}
+  .jadwal-note{
+    margin-bottom:2rem;padding:1rem 1.5rem;
+    background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.2);
+    border-radius:8px;font-family:'Space Mono',monospace;
+    font-size:.8rem;color:var(--cyan);
+  }
+  .jadwal-grid{display:flex;flex-direction:column;gap:.75rem;}
+  .jadwal-day{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:12px;overflow:hidden;
+  }
+  .jadwal-day-header{
+    padding:.9rem 1.5rem;
+    background:rgba(124,58,237,.12);
+    display:flex;justify-content:space-between;align-items:center;
+    cursor:pointer;user-select:none;
+    transition:background .2s;
+  }
+  .jadwal-day-header:hover{background:rgba(124,58,237,.2);}
+  .jadwal-day-name{
+    font-weight:700;font-size:.95rem;
+    display:flex;align-items:center;gap:.7rem;
+  }
+  .day-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--accent);display:inline-block;
+    box-shadow:0 0 8px var(--accent);
+  }
+  .jadwal-day-count{
+    font-family:'Space Mono',monospace;font-size:.75rem;
+    color:var(--text-dim);
+  }
+  .jadwal-slots{padding:1rem 1.5rem;display:flex;flex-direction:column;gap:.6rem;}
+  .slot{
+    display:grid;grid-template-columns:130px 1fr auto;
+    gap:1rem;align-items:center;
+    padding:.7rem 1rem;border-radius:8px;
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);
+    transition:all .2s;
+  }
+  .slot:hover{background:rgba(124,58,237,.08);border-color:var(--border);}
+  .slot-time{
+    font-family:'Space Mono',monospace;font-size:.78rem;
+    color:var(--cyan);display:flex;align-items:center;gap:.4rem;
+  }
+  .slot-time::before{content:'⏱';font-size:.9rem;}
+  .slot-subject{font-size:.9rem;font-weight:600;}
+  .slot-room{
+    font-family:'Space Mono',monospace;font-size:.72rem;
+    color:var(--text-dim);text-align:right;
+  }
+  .badge-pagi{
+    display:inline-block;padding:.2rem .6rem;border-radius:4px;
+    font-family:'Space Mono',monospace;font-size:.65rem;
+    background:rgba(34,211,238,.1);color:var(--cyan);
+    border:1px solid rgba(34,211,238,.2);margin-left:.5rem;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact{
+    padding:7rem 4rem;
+    background:linear-gradient(to bottom,var(--bg2),var(--bg));
+    text-align:center;
+  }
+  .contact-inner{max-width:800px;margin:0 auto;}
+  .contact-desc{
+    font-size:1.1rem;color:var(--text-dim);line-height:1.8;
+    margin:1.5rem auto;
+  }
+  .contact-links{
+    display:flex;justify-content:center;flex-wrap:wrap;
+    gap:1rem;margin-top:2.5rem;
+  }
+  .contact-card{
+    padding:1rem 1.8rem;background:var(--card);
+    border:1px solid var(--border);border-radius:12px;
+    color:var(--text);text-decoration:none;
+    display:flex;align-items:center;gap:.7rem;
+    font-size:.9rem;font-weight:600;
+    transition:all .3s;
+  }
+  .contact-card:hover{border-color:var(--purple-light);background:rgba(124,58,237,.1);
+    transform:translateY(-3px);}
+  .contact-card .icon{font-size:1.3rem;}
+
+  /* ─── FOOTER ─── */
+  footer{
+    padding:2rem 4rem;
+    border-top:1px solid var(--border);
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:1rem;
+    font-family:'Space Mono',monospace;font-size:.75rem;
+    color:var(--text-dim);
+  }
+  footer a{color:var(--accent);text-decoration:none;}
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.4,0,.2,1);}
+  .reveal.visible{opacity:1;transform:none;}
+  .reveal-left{opacity:0;transform:translateX(-30px);transition:all .7s cubic-bezier(.4,0,.2,1);}
+  .reveal-left.visible{opacity:1;transform:none;}
+  .reveal-right{opacity:0;transform:translateX(30px);transition:all .7s cubic-bezier(.4,0,.2,1);}
+  .reveal-right.visible{opacity:1;transform:none;}
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width:900px){
+    nav{padding:1rem 1.5rem;}
+    .nav-links{display:none;}
+    .nav-links.open{
+      display:flex;flex-direction:column;position:fixed;
+      top:64px;left:0;right:0;background:var(--bg2);
+      padding:2rem;border-bottom:1px solid var(--border);
+    }
+    .hamburger{display:flex;}
+    #home,.section-wrap{padding:5rem 1.5rem;}
+    #about,#skills,#projects,#jadwal,#contact{padding:5rem 1.5rem;}
+    .hero-inner{grid-template-columns:1fr;gap:3rem;}
+    .hero-img-wrap{order:-1;}
+    .about-inner{grid-template-columns:1fr;}
+    .slot{grid-template-columns:110px 1fr;grid-template-rows:auto auto;}
+    .slot-room{grid-column:2;}
+    footer{flex-direction:column;text-align:center;}
+  }
+
+  /* ─── CUSTOM SCROLLBAR ─── */
+  ::-webkit-scrollbar{width:5px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--purple);border-radius:10px;}
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#home">ZA<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#jadwal">Jadwal</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="greeting">// Hello, World 👋</div>
+      <h1>Hi, I'm<br><span class="name">Zuhri<br>Abdussalam</span></h1>
+      <div class="role" id="role-text">
+        <span id="typed"></span><span class="typed-cursor">|</span>
+      </div>
+      <p class="desc">
+        Mahasiswa Sistem Informasi UNIKMA Cilacap. CEO Smart-Maggot IoT &amp; innovator agribisnis berbasis teknologi. Passionate dalam menciptakan solusi digital yang berdampak nyata.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">Lihat Projects</a>
+        <a href="#contact" class="btn-outline">Hubungi Saya</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num" data-target="8">0</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-target="3">0</div>
+          <div class="stat-label">Kompetisi</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-target="2">0</div>
+          <div class="stat-label">Awards</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <div class="hero-img-placeholder" style="animation:float 4s ease-in-out infinite;">
+        👤
+      </div>
+      <!-- Ganti dengan: <img src="foto.jpg" class="hero-img" alt="Zuhri"> -->
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="reveal-left">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Siapa<br>Saya?</h2>
+      <div style="margin-top:1.5rem;">
+        <p style="color:var(--text-dim);line-height:1.9;font-size:.95rem;margin-bottom:1rem;">
+          Saya adalah mahasiswa Sistem Informasi semester 2 di Universitas Komputama (UNIKMA), Cilacap. Selain akademik, saya aktif di dunia entrepreneur, riset teknologi IoT, dan pengembangan pesantren.
+        </p>
+        <p style="color:var(--text-dim);line-height:1.9;font-size:.95rem;margin-bottom:1rem;">
+          Saat ini memimpin proyek <strong style="color:var(--accent);">Smart-Maggot IoT</strong> — sistem budidaya maggot BSF berbasis sensor ESP32 yang sedang diajukan di P2MW 2026. Saya juga aktif di Pagar Nusa dan mengajar Al-Qur'an di Madrasah Diniyah.
+        </p>
+      </div>
+    </div>
+    <div class="about-card reveal-right">
+      <div class="about-info">
+        <div class="info-row">
+          <div class="info-icon">🎓</div>
+          <div>
+            <div class="info-label">Universitas</div>
+            <div class="info-value">UNIKMA — Sistem Informasi</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Lokasi</div>
+            <div class="info-value">Desa Ciporos, Karangpucung, Cilacap</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">💼</div>
+          <div>
+            <div class="info-label">Role</div>
+            <div class="info-value">CEO Smart-Maggot IoT Team</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🏆</div>
+          <div>
+            <div class="info-label">Kompetisi</div>
+            <div class="info-value">P2MW 2026 · KRENOVA 2026 · Desamind</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🥋</div>
+          <div>
+            <div class="info-label">Organisasi</div>
+            <div class="info-value">Pagar Nusa · Guru Madrasah Diniyah</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📧</div>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value">zuhri@email.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-inner">
+    <div class="skills-header reveal">
+      <div class="section-label">Kemampuan</div>
+      <h2 class="section-title">Tech Stack &amp;<br>Skills</h2>
+    </div>
+    <div class="skills-grid" id="skills-grid">
+      <!-- Frontend -->
+      <div class="skill-card reveal">
+        <div class="skill-cat">Frontend</div>
+        <div class="skill-name-row"><span class="skill-name">HTML / CSS</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div>
+        <div style="margin-top:1rem;">
+        <div class="skill-name-row"><span class="skill-name">JavaScript</span><span class="skill-pct">70%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="70"></div></div>
+        </div>
+        <div style="margin-top:1rem;">
+        <div class="skill-name-row"><span class="skill-name">React / Next.js</span><span class="skill-pct">60%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="60"></div></div>
+        </div>
+      </div>
+      <!-- Backend -->
+      <div class="skill-card reveal" style="transition-delay:.1s">
+        <div class="skill-cat">Backend</div>
+        <div class="skill-name-row"><span class="skill-name">Laravel 12</span><span class="skill-pct">65%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="65"></div></div>
+        <div style="margin-top:1rem;">
+        <div class="skill-name-row"><span class="skill-name">PHP</span><span class="skill-pct">65%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="65"></div></div>
+        </div>
+        <div style="margin-top:1rem;">
+        <div class="skill-name-row"><span class="skill-name">MySQL / PostgreSQL</span><span class="skill-pct">55%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="55"></div></div>
+        </div>
+      </div>
+      <!-- IoT -->
+      <div class="skill-card reveal" style="transition-delay:.2s">
+        <div class="skill-cat">IoT &amp; Hardware</div>
+        <div class="skill-name-row"><span class="skill-name">ESP32 / Arduino</span><span class="skill-pct">75%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="75"></div></div>
+        <div style="margin-top:1rem;">
+        <div class="skill-name-row"><span class="skill-name">Sensor (DHT22, MQ135)</span><span class="skill-pct">70%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="70"></div></div>
+        </div>
+        <div style="margin-top:1rem;">
+        <div class="skill-name-row"><span class="skill-name">MQTT Protocol</span><span class="skill-pct">60%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="60"></div></div>
+        </div>
+      </div>
+      <!-- Design -->
+      <div class="skill-card reveal" style="transition-delay:.3s">
+        <div class="skill-cat">Design &amp; Tools</div>
+        <div class="skill-name-row"><span class="skill-name">Figma / UI/UX</span><span class="skill-pct">80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div>
+        <div style="margin-top:1rem;">
+        <div class="skill-name-row"><span class="skill-name">Tailwind CSS</span><span class="skill-pct">75%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="75"></div></div>
+        </div>
+        <div style="margin-top:1rem;">
+        <div class="skill-name-row"><span class="skill-name">Canva / Photoshop</span><span class="skill-pct">70%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="70"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-inner">
+    <div class="projects-header reveal">
+      <div class="section-label">Portfolio</div>
+      <h2 class="section-title">Projects<br>Unggulan</h2>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-img" style="background:linear-gradient(135deg,#1a0533,#2d1b69);">🐛</div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag">IoT</span><span class="tag">ESP32</span><span class="tag">Laravel</span>
+          </div>
+          <div class="project-name">Smart-Maggot IoT System</div>
+          <div class="project-desc">Sistem budidaya maggot BSF cerdas berbasis ESP32 dengan sensor suhu, kelembaban, dan kualitas udara. Dashboard realtime & otomasi relay.</div>
+          <div class="project-links">
+            <a href="#" class="proj-link">🔗 Demo</a>
+            <a href="#" class="proj-link">📁 GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal" style="transition-delay:.1s">
+        <div class="project-img" style="background:linear-gradient(135deg,#0f2027,#203a43);">🌿</div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag">Agribisnis</span><span class="tag">P2MW 2026</span>
+          </div>
+          <div class="project-name">Nexta Maggot Farm</div>
+          <div class="project-desc">Usaha budidaya maggot BSF terintegrasi dengan teknologi IoT di Karangpucung, Cilacap. Proposal diajukan ke LLDikti VI dalam kategori Tahap Awal.</div>
+          <div class="project-links">
+            <a href="#" class="proj-link">📄 Proposal</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal" style="transition-delay:.2s">
+        <div class="project-img" style="background:linear-gradient(135deg,#200122,#6f0000);">♻️</div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag">Bioplastik</span><span class="tag">KRENOVA 2026</span>
+          </div>
+          <div class="project-name">Zero Waste BioSingkong</div>
+          <div class="project-desc">Inovasi bioplastik dari singkong (pati singkong) sebagai alternatif kemasan ramah lingkungan. Diajukan ke kompetisi KRENOVA 2026 Kabupaten Cilacap.</div>
+          <div class="project-links">
+            <a href="#" class="proj-link">📄 Proposal</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal" style="transition-delay:.3s">
+        <div class="project-img" style="background:linear-gradient(135deg,#0d1b2a,#1b4332);">🌱</div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag">Agribisnis</span><span class="tag">Pelepah Pisang</span>
+          </div>
+          <div class="project-name">Produk Pelepah Pisang</div>
+          <div class="project-desc">Inovasi produk berbahan baku pelepah pisang (gedebog) — pemenang 2 kompetisi. Dikembangkan sebagai produk unggulan untuk P2MW 2026.</div>
+          <div class="project-links">
+            <a href="#" class="proj-link">🔗 Detail</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal" style="transition-delay:.4s">
+        <div class="project-img" style="background:linear-gradient(135deg,#12012c,#370069);">💻</div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag">Web Dev</span><span class="tag">Tailwind</span>
+          </div>
+          <div class="project-name">Portfolio Website Zuhri</div>
+          <div class="project-desc">Portfolio website dengan tema dark web, particle canvas, animasi AOS, dan integrasi proyek Smart-Maggot IoT. Dihosting di GitHub Pages.</div>
+          <div class="project-links">
+            <a href="#" class="proj-link">🔗 Live</a>
+            <a href="#" class="proj-link">📁 GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal" style="transition-delay:.5s">
+        <div class="project-img" style="background:linear-gradient(135deg,#1a1a2e,#16213e);">🎮</div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag">UI/UX</span><span class="tag">Figma</span><span class="tag">IMK</span>
+          </div>
+          <div class="project-name">App Edukasi Gamifikasi</div>
+          <div class="project-desc">Prototype aplikasi edukasi berbasis gamifikasi untuk tugas IMK. Dirancang di Figma dengan pendekatan user-centered design dan HTA analysis.</div>
+          <div class="project-links">
+            <a href="#" class="proj-link">🎨 Figma</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- JADWAL -->
+<section id="jadwal">
+  <div class="jadwal-inner">
+    <div class="jadwal-header reveal">
+      <div class="section-label">Akademik</div>
+      <h2 class="section-title">Jadwal<br>Perkuliahan</h2>
+    </div>
+    <div class="jadwal-note reveal">
+      📅 Jadwal aktif: Selasa – Jumat &nbsp;|&nbsp; Semester 2 — Sistem Informasi UNIKMA &nbsp;|&nbsp; Selesai maksimal 12.00 WIB
+    </div>
+
+    <div class="jadwal-grid">
+
+      <!-- SELASA -->
+      <div class="jadwal-day reveal">
+        <div class="jadwal-day-header" onclick="toggleDay(this)">
+          <div class="jadwal-day-name"><span class="day-dot"></span>Selasa</div>
+          <div class="jadwal-day-count">3 mata kuliah &nbsp; ▼</div>
+        </div>
+        <div class="jadwal-slots">
+          <div class="slot">
+            <div class="slot-time">07.00 – 09.00</div>
+            <div class="slot-subject">Basis Data <span class="badge-pagi">Pagi</span></div>
+            <div class="slot-room">R. 201</div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">09.00 – 11.00</div>
+            <div class="slot-subject">Jaringan Komputer (JARKOM)</div>
+            <div class="slot-room">Lab Komputer</div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">11.00 – 12.00</div>
+            <div class="slot-subject">Matematika Diskrit</div>
+            <div class="slot-room">R. 101</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RABU -->
+      <div class="jadwal-day reveal">
+        <div class="jadwal-day-header" onclick="toggleDay(this)">
+          <div class="jadwal-day-name"><span class="day-dot"></span>Rabu</div>
+          <div class="jadwal-day-count">3 mata kuliah &nbsp; ▼</div>
+        </div>
+        <div class="jadwal-slots">
+          <div class="slot">
+            <div class="slot-time">07.00 – 09.00</div>
+            <div class="slot-subject">Algoritma &amp; Pemrograman <span class="badge-pagi">Pagi</span></div>
+            <div class="slot-room">Lab Komputer</div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">09.00 – 11.00</div>
+            <div class="slot-subject">Interaksi Manusia &amp; Komputer (IMK)</div>
+            <div class="slot-room">R. 203</div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">11.00 – 12.00</div>
+            <div class="slot-subject">Pendidikan Agama Islam</div>
+            <div class="slot-room">R. 102</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KAMIS -->
+      <div class="jadwal-day reveal">
+        <div class="jadwal-day-header" onclick="toggleDay(this)">
+          <div class="jadwal-day-name"><span class="day-dot"></span>Kamis</div>
+          <div class="jadwal-day-count">3 mata kuliah &nbsp; ▼</div>
+        </div>
+        <div class="jadwal-slots">
+          <div class="slot">
+            <div class="slot-time">07.00 – 09.00</div>
+            <div class="slot-subject">Sistem Operasi <span class="badge-pagi">Pagi</span></div>
+            <div class="slot-room">Lab Komputer</div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">09.00 – 11.00</div>
+            <div class="slot-subject">Statistika &amp; Probabilitas</div>
+            <div class="slot-room">R. 201</div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">11.00 – 12.00</div>
+            <div class="slot-subject">Kewarganegaraan</div>
+            <div class="slot-room">R. 103</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JUMAT -->
+      <div class="jadwal-day reveal">
+        <div class="jadwal-day-header" onclick="toggleDay(this)">
+          <div class="jadwal-day-name"><span class="day-dot"></span>Jumat</div>
+          <div class="jadwal-day-count">2 mata kuliah &nbsp; ▼</div>
+        </div>
+        <div class="jadwal-slots">
+          <div class="slot">
+            <div class="slot-time">07.00 – 09.00</div>
+            <div class="slot-subject">Kalkulus <span class="badge-pagi">Pagi</span></div>
+            <div class="slot-room">R. 201</div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">09.00 – 11.00</div>
+            <div class="slot-subject">Bahasa Inggris</div>
+            <div class="slot-room">R. 102</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-label" style="justify-content:center;">Get in Touch</div>
+      <h2 class="section-title" style="text-align:center;">Mari<br>Berkolaborasi!</h2>
+      <p class="contact-desc">
+        Tertarik untuk berkolaborasi, berdiskusi proyek, atau sekadar menyapa? Saya terbuka untuk peluang baru!
+      </p>
+    </div>
+    <div class="contact-links reveal">
+      <a href="mailto:zuhri@email.com" class="contact-card">
+        <span class="icon">📧</span> Email
+      </a>
+      <a href="https://github.com/" target="_blank" class="contact-card">
+        <span class="icon">🐙</span> GitHub
+      </a>
+      <a href="https://linkedin.com/" target="_blank" class="contact-card">
+        <span class="icon">💼</span> LinkedIn
+      </a>
+      <a href="https://instagram.com/" target="_blank" class="contact-card">
+        <span class="icon">📸</span> Instagram
+      </a>
+      <a href="https://wa.me/62" target="_blank" class="contact-card">
+        <span class="icon">💬</span> WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 <strong>Zuhri Abdussalam Ashari</strong> — All rights reserved</div>
+  <div>Built with <span style="color:var(--accent);">♥</span> · <a href="#">GitHub Pages</a></div>
+</footer>
+
+<script>
+// ── PARTICLES ──
+(function(){
+  const c=document.getElementById('bg-canvas');
+  const ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  function mkPt(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.5+.5};}
+  for(let i=0;i<90;i++)pts.push(mkPt());
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;
+      if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(168,85,247,.6)';ctx.fill();
+    });
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const d=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);
+      if(d<120){
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);
+        ctx.strokeStyle=`rgba(124,58,237,${(1-d/120)*.3})`;
+        ctx.lineWidth=.5;ctx.stroke();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── TYPED ──
+(function(){
+  const roles=['Mahasiswa SI UNIKMA','IoT Developer 🔌','Web Developer','Entrepreneur / CEO','UI/UX Designer 🎨'];
+  let ri=0,ci=0,del=false;
+  const el=document.getElementById('typed');
+  function tick(){
+    const cur=roles[ri];
+    if(!del){
+      el.textContent=cur.slice(0,ci+1);ci++;
+      if(ci===cur.length){del=true;setTimeout(tick,1800);return;}
+    }else{
+      el.textContent=cur.slice(0,ci-1);ci--;
+      if(ci===0){del=false;ri=(ri+1)%roles.length;}
+    }
+    setTimeout(tick,del?50:80);
+  }
+  tick();
+})();
+
+// ── COUNTER ──
+function animCount(el,target){
+  let n=0;const step=Math.ceil(target/40);
+  const t=setInterval(()=>{n=Math.min(n+step,target);el.textContent=n;if(n>=target)clearInterval(t);},40);
+}
+const cObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){
+    document.querySelectorAll('[data-target]').forEach(el=>{
+      animCount(el,+el.dataset.target);
+    });
+    cObs.disconnect();
+  }});
+},{threshold:.4});
+cObs.observe(document.querySelector('.hero-stats'));
+
+// ── SKILL BARS ──
+const sbObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){
+    e.target.querySelectorAll('.skill-fill').forEach(b=>{
+      b.style.width=b.dataset.pct+'%';
+    });
+  }});
+},{threshold:.3});
+document.querySelectorAll('.skill-card').forEach(c=>sbObs.observe(c));
+
+// ── SCROLL REVEAL ──
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>revObs.observe(el));
+
+// ── JADWAL TOGGLE ──
+function toggleDay(header){
+  const slots=header.nextElementSibling;
+  const arrow=header.querySelector('.jadwal-day-count');
+  const open=slots.style.display!=='none'&&slots.style.display!=='';
+  if(open||!slots.style.display){
+    slots.style.display='none';
+    arrow.textContent=arrow.textContent.replace('▼','▶');
+  }else{
+    slots.style.display='flex';
+    arrow.textContent=arrow.textContent.replace('▶','▼');
+  }
+}
+
+// ── NAV ACTIVE ──
+const sections=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.id;});
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.style.color=a.getAttribute('href')==='#'+cur?'var(--accent)':'';
+  });
+});
+
+// ── HAMBURGER ──
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ── SKILL CARD GLOW ──
+document.querySelectorAll('.skill-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+</script>
+</body>
+</html>
